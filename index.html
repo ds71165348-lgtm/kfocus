@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FOCUS</title>
+  <style>
+    :root {
+      --color-text: #fff;
+      --color-accent: #fff;
+      --font-base: 'Segoe UI', sans-serif;
+      --spacing: 1rem;
+      --radius: 0.75rem;
+      --anim-fast: 0.25s ease-out;
+      --anim-medium: 0.5s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-base);
+      color: var(--color-text);
+      background: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('1.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 100px;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.409);
+      color: var(--color-text);
+      text-align: center;
+      padding: 10px;
+      font-size: 2rem;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(254, 254, 254, 0.573);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+    }
+    .h {
+      display: block;
+      margin: 0 auto;
+      height: 15vh;
+      object-fit: contain;
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing);
+      width: 100%;
+      max-width: 800px;
+      margin: calc(var(--spacing)*4) 0;
+      padding: 0 var(--spacing);
+    }
+
+    .arrow {
+      width: 3rem; height: 3rem;
+      font-size: 1.8rem;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      color: var(--color-accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--anim-fast), transform var(--anim-fast);
+    }
+    .arrow:hover {
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.1);
+    }
+
+    .carousel-container {
+      flex: 1;
+      max-width: 600px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.6);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius);
+      padding: calc(var(--spacing)*2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--anim-medium), transform var(--anim-medium);
+    }
+    .card.enter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: var(--spacing);
+      position: relative;
+    }
+    .card h3::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 50%;
+      width: 3rem;
+      height: 2px;
+      background: var(--color-accent);
+      transform: translateX(-50%);
+    }
+
+    .card ul {
+      margin-bottom: var(--spacing);
+      line-height: 1.5;
+      list-style: disc inside;
+    }
+
+    .card p {
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .voucher-btn {
+      margin: calc(var(--spacing)*4) auto;
+      padding: var(--spacing) calc(var(--spacing)*2);
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--color-accent);
+      background: transparent;
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background var(--anim-fast), color var(--anim-fast);
+    }
+    .voucher-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: var(--color-accent);
+      opacity: 0.2;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width var(--anim-fast), height var(--anim-fast);
+    }
+    .voucher-btn:hover {
+      color: #000;
+      background: var(--color-accent);
+    }
+    .voucher-btn:hover::after {
+      width: 200%; height: 200%;
+    }
+
+    @media (max-width: 600px) {
+      header { font-size: 1.5rem; padding: var(--spacing); }
+      .carousel-wrapper { flex-direction: column; }
+      .arrow { width: 2.5rem; height: 2.5rem; font-size: 1.4rem; }
+      .card { padding: var(--spacing); }
+      .voucher-btn { width: 90%; }
+    }
+
+    /* Voucher display modal */
+    #voucher-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.9);
+      color: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      max-width: 90%;
+      max-height: 80%;
+      overflow-y: auto;
+      display: none;
+      z-index: 2000;
+    }
+    #voucher-modal.show {
+      display: block;
+    }
+    #voucher-modal button {
+      margin-top: 1rem;
+      background: var(--color-accent);
+      color: black;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="h" src="2.png" alt="Logo FOCUS" />
+  </header>
+
+  <main class="carousel-wrapper" role="region" aria-label="Servicios de barbería">
+    <button class="arrow" id="prevBtn" aria-label="Servicio anterior">❮</button>
+    <section class="carousel-container">
+      <article id="servicioActual" class="card" aria-live="polite"></article>
+    </section>
+    <button class="arrow" id="nextBtn" aria-label="Siguiente servicio">❯</button>
+  </main>
+
+  <button class="voucher-btn" id="voucherBtn" aria-label="Generar voucher de compra">Generar Voucher</button>
+
+  <button class="voucher-btn" id="showEarningsBtn" aria-label="Ver ganancias">Ver Ganancias</button>
+
+  <button class="voucher-btn" id="langToggle" aria-label="Cambiar idioma">Translate</button>
+
+  <div id="voucher-modal" role="dialog" aria-modal="true" aria-labelledby="voucherTitle">
+    <h2 id="voucherTitle">Voucher de compra</h2>
+    <pre id="voucherContent"></pre>
+    <button id="closeVoucherBtn">Cerrar</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

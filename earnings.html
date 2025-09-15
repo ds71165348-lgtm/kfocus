@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de Ganancias</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #333; }
+    form { margin-bottom: 20px; }
+    input, select, button { padding: 8px; margin-right: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    th { background-color: #f2f2f2; }
+    .total { font-weight: bold; font-size: 1.2em; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1 id="titulo">Ganancias del día: <?php echo date("Y-m-d"); ?></h1>
+
+<form method="GET">
+    <select name="modo" id="modo">
+        <option value="diario">Diario</option>
+        <option value="semanal">Semanal</option>
+        <option value="mensual">Mensual</option>
+    </select>
+
+    <input type="text" name="busqueda" id="busqueda" placeholder="YYYY-MM-DD o YYYY-MM" value="">
+    <button type="submit" id="submitBtn">Buscar</button>
+</form>
+
+<div class="total" id="total">Total: $0.00</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Servicio</th>
+            <th>Precio</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        <!-- Rows will be populated by JS -->
+    </tbody>
+</table>
+
+<script>
+let earnings = JSON.parse(localStorage.getItem('earnings')) || { purchases: [] };
+
+function deletePurchase(id) {
+    const index = earnings.purchases.findIndex(p => p.id === id);
+    if (index !== -1) {
+        earnings.purchases.splice(index, 1);
+        localStorage.setItem('earnings', JSON.stringify(earnings));
+        calculateEarnings();
+    }
+}
+
+let tituloEl, totalEl, tableBody, modoEl, busquedaEl, submitBtn;
+
+function calculateEarnings() {
+    const modo = modoEl.value;
+    const busqueda = busquedaEl.value.trim();
+    let fecha_inicio, fecha_fin, titulo;
+
+    switch (modo) {
+        case 'diario':
+            fecha_inicio = (!busqueda || !/^\d{4}-\d{2}-\d{2}$/.test(busqueda)) ? new Date().toISOString().split('T')[0] : busqueda;
+            titulo = `Ganancias del día: ${fecha_inicio}`;
+            fecha_fin = fecha_inicio;
+            break;
+
+        case 'semanal':
+            let baseDate = new Date();
+            if (busqueda && /^\d{4}-\d{2}-\d{2}$/.test(busqueda)) {
+                baseDate = new Date(busqueda);
+            }
+            const monday = new Date(baseDate);
+            monday.setDate(baseDate.getDate() - baseDate.getDay() + 1);
+            fecha_inicio = monday.toISOString().split('T')[0];
+            const sunday = new Date(monday);
+            sunday.setDate(monday.getDate() + 6);
+            fecha_fin = sunday.toISOString().split('T')[0];
+            titulo = `Ganancias semanales (${fecha_inicio} a ${fecha_fin})`;
+            break;
+
+        case 'mensual':
+            let monthStr = (!busqueda || !/^\d{4}-\d{2}$/.test(busqueda)) ? new Date().toISOString().slice(0,7) : busqueda;
+            fecha_inicio = monthStr + "-01";
+            fecha_fin = new Date(new Date(fecha_inicio).getFullYear(), new Date(fecha_inicio).getMonth() + 1, 0).toISOString().split('T')[0];
+            titulo = `Ganancias mensuales (${new Date(fecha_inicio).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })})` ;
+            break;
+    }
+
+    const filteredPurchases = earnings.purchases.filter(p => {
+        const purchaseDate = new Date(p.date).toISOString().split('T')[0];
+        return purchaseDate >= fecha_inicio && purchaseDate <= fecha_fin;
+    });
+
+    const total = filteredPurchases.reduce((sum, p) => sum + p.price, 0);
+
+    tituloEl.textContent = titulo;
+    totalEl.textContent = `Total: $${total.toFixed(2)}`;
+
+    tableBody.innerHTML = '';
+    if (filteredPurchases.length > 0) {
+        filteredPurchases.forEach(p => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${p.id}</td>
+                <td>${p.client}</td>
+                <td>${p.service}</td>
+                <td>$${p.price.toFixed(2)}</td>
+                <td>${new Date(p.date).toLocaleDateString()}</td>
+            `;
+            row.innerHTML += `<td><button onclick="deletePurchase(${p.id})">Borrar</button></td>`;
+            tableBody.appendChild(row);
+        });
+    } else {
+        tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No hay registros para este período.</td></tr>';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    tituloEl = document.getElementById('titulo');
+    totalEl = document.getElementById('total');
+    tableBody = document.getElementById('tableBody');
+    modoEl = document.getElementById('modo');
+    busquedaEl = document.getElementById('busqueda');
+    submitBtn = document.getElementById('submitBtn');
+
+    submitBtn.onclick = (e) => {
+        e.preventDefault();
+        calculateEarnings();
+    };
+
+    // Initial load
+    calculateEarnings();
+});
+</script>
+
+</body>
+</html>

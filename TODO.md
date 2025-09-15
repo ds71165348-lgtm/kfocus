@@ -1,0 +1,8 @@
+- Add language toggle button to index.html
+- Define translations object in script.js
+- Add currentLang variable and translate function
+- Add event listener for language toggle button
+- Update render function to use translations for services
+- Update voucher generation to use translations
+- Update earnings section to use translations
+- Test translation functionality

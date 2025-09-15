@@ -1,0 +1,228 @@
+/* Black and white theme with complementary gray accents */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* White background */
+    color: #000000; /* Black text */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #000000; /* Black header */
+    color: #ffffff; /* White text */
+    padding: 20px;
+    text-align: center;
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    background-color: #f0f0f0; /* Light gray for list items */
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #000000; /* Black button */
+    color: #ffffff; /* White text */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #333333; /* Dark gray on hover */
+}
+
+#earnings {
+    background-color: #f9f9f9; /* Very light gray */
+    border: 1px solid #cccccc; /* Gray border */
+    padding: 20px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* New styles for form and voucher */
+
+form#purchase-form {
+    background-color: #f9f9f9;
+    border: 1px solid #cccccc;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+form#purchase-form label {
+    font-weight: bold;
+}
+
+form#purchase-form input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 15px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form#purchase-form fieldset {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+}
+
+form#purchase-form legend {
+    font-weight: bold;
+}
+
+#voucher-section {
+    background-color: #f9f9f9;
+    border: 1px solid #000000;
+    padding: 20px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+#voucher {
+    background-color: #ffffff;
+    border: 1px dashed #000000;
+    padding: 15px;
+    margin-bottom: 15px;
+    white-space: pre-wrap;
+    font-family: monospace;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Earnings box styles */
+#earnings-box {
+  background-color: rgba(0,0,0,0.7);
+  border: 2px solid #000000;
+  border-radius: 10px;
+  padding: 15px;
+  max-width: 450px;
+  margin: 1rem auto;
+  color: #000000;
+  font-family: Arial, sans-serif;
+}
+
+#earnings-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+#earnings-filters label {
+  font-weight: bold;
+  color: #000000;
+}
+
+#earnings-filters input,
+#earnings-filters select,
+#earnings-filters button {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #000000;
+  font-size: 1rem;
+}
+
+#earnings-filters button {
+  background-color: #000000;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#earnings-filters button:hover {
+  background-color: #333333;
+}
+
+    #earningsContent .total {
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-bottom: 15px;
+      color: #000000;
+    }
+
+    #earningsTable {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      color: #000000;
+    }
+
+    #earningsTable th, #earningsTable td {
+      padding: 10px;
+      border: 1px solid #cccccc;
+      text-align: left;
+    }
+
+    #earningsTable th {
+      background-color: #f2f2f2;
+    }
+
+/* Voucher display modal */
+#voucher-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.9);
+  color: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  max-width: 90%;
+  max-height: 80%;
+  overflow-y: auto;
+  display: none;
+  z-index: 2000;
+}
+#voucher-modal.show {
+  display: block;
+}
+#voucher-modal button {
+  margin-top: 1rem;
+  background: #000000;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.lang-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: 1px solid white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
